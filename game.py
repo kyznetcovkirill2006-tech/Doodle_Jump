@@ -13,7 +13,10 @@ class Game:
     """Управляет всей игровой сессией."""
 
     def __init__(self, player_name, difficulty, speed, lives):
-        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        self.fullscreen = False
+        self.screen = pygame.display.set_mode(
+            (WIDTH, HEIGHT), pygame.SCALED
+        )
         pygame.display.set_caption("SPACE HOP — Космический прыжок")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 32)
