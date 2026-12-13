@@ -171,6 +171,7 @@ class Game:
                        CYAN, center=True)
         self.draw_text("Управление: стрелки или A / D", WIDTH // 2, 475,
                        WHITE, center=True)
+        self.draw_text("F11 - Полноэкранный режим", 20, 560, CYAN)
 
     def draw_end_screen(self, won):
         self.draw_background()
@@ -206,3 +207,4 @@ class Game:
                 self.draw_end_screen(True)
 
             pygame.display.flip()
+            
