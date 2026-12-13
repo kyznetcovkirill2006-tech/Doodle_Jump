@@ -34,7 +34,19 @@ class Game:
         self.camera_y = 0
         self.stars = [(i * 97 % WIDTH, i * 53 % HEIGHT) for i in range(45)]
         self.start_level()
+    def toggle_fullscreen(self):
+        self.fullscreen = not self.fullscreen
 
+        if self.fullscreen:
+            self.screen = pygame.display.set_mode(
+                (WIDTH, HEIGHT),
+                pygame.FULLSCREEN | pygame.SCALED
+            )
+        else:
+            self.screen = pygame.display.set_mode(
+                (WIDTH, HEIGHT),
+                pygame.SCALED
+            )
     def start_level(self):
         self.level = Level(self.level_number, self.difficulty)
         self.player = Player(WIDTH // 2 - 18, HEIGHT - 135)
