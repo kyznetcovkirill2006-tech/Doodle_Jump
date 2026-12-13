@@ -71,9 +71,19 @@ class Game:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.state = "quit"
+
             elif event.type == pygame.KEYDOWN:
-                if self.state == "menu" and event.key in (pygame.K_RETURN, pygame.K_SPACE):
+                if event.key == pygame.K_F11:
+                    self.toggle_fullscreen()
+
+                elif event.key == pygame.K_ESCAPE and self.fullscreen:
+                    self.toggle_fullscreen()
+
+                elif self.state == "menu" and event.key in (
+                    pygame.K_RETURN, pygame.K_SPACE
+                ):
                     self.state = "playing"
+
                 elif self.state in ("game_over", "win") and event.key == pygame.K_RETURN:
                     self.state = "menu"
                     self.reset_game()
