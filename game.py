@@ -1,9 +1,7 @@
 """Главный класс игры: игровой цикл, интерфейс и правила."""
 
 import pygame
-from game.settings import (
-    WIDTH, HEIGHT, FPS, BACKGROUND, WHITE, YELLOW, RED, BLUE, CYAN
-)
+from game.settings import (WIDTH, HEIGHT, FPS, BACKGROUND, WHITE, YELLOW, RED, BLUE, CYAN)
 from game.player import Player
 from game.level import Level
 from game.storage import save_result
