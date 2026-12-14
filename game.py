@@ -12,9 +12,7 @@ class Game:
 
     def __init__(self, player_name, difficulty, speed, lives):
         self.fullscreen = False
-        self.screen = pygame.display.set_mode(
-            (WIDTH, HEIGHT), pygame.SCALED
-        )
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.SCALED)
         pygame.display.set_caption("SPACE HOP — Космический прыжок")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 32)
@@ -36,15 +34,10 @@ class Game:
         self.fullscreen = not self.fullscreen
 
         if self.fullscreen:
-            self.screen = pygame.display.set_mode(
-                (WIDTH, HEIGHT),
-                pygame.FULLSCREEN | pygame.SCALED
-            )
+            self.screen = pygame.display.set_mode((WIDTH, HEIGHT),pygame.FULLSCREEN | pygame.SCALED)
         else:
-            self.screen = pygame.display.set_mode(
-                (WIDTH, HEIGHT),
-                pygame.SCALED
-            )
+            self.screen = pygame.display.set_mode((WIDTH, HEIGHT),pygame.SCALED)
+            
     def start_level(self):
         self.level = Level(self.level_number, self.difficulty)
         self.player = Player(WIDTH // 2 - 18, HEIGHT - 135)
